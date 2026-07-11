@@ -1,0 +1,16 @@
+{
+  "name": "Code District Portfolio",
+  "short_name": "Code District",
+  "description": "Portafolio profesional de Ramon Vargas.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101114",
+  "theme_color": "#101114",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ]
+}

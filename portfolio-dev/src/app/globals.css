@@ -1,0 +1,505 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --color-asphalt: #101114;
+  --color-midnight: #171923;
+  --color-tunnel: #0b0c10;
+  --color-signal: #f4b860;
+  --color-cyan: #68d8d6;
+  --color-brick: #c75f5f;
+  --color-mist: #f8fafc;
+  --color-steel: #94a3b8;
+  --color-line: rgba(248, 250, 252, 0.12);
+  --background: var(--color-asphalt);
+  --foreground: var(--color-mist);
+  --radius-panel: 18px;
+  --shadow-signal: 0 0 32px rgba(244, 184, 96, 0.28);
+  --shadow-cyan: 0 0 30px rgba(104, 216, 214, 0.18);
+  --font-body: "Segoe UI", Arial, Helvetica, sans-serif;
+  --font-display: "Trebuchet MS", "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(199, 95, 95, 0.16), transparent 28rem),
+    radial-gradient(circle at 82% 12%, rgba(104, 216, 214, 0.13), transparent 24rem),
+    linear-gradient(135deg, #101114 0%, #151722 48%, #0b0c10 100%);
+  color: var(--foreground);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  pointer-events: none;
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(248, 250, 252, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(248, 250, 252, 0.035) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+}
+
+::selection {
+  background: rgba(244, 184, 96, 0.34);
+  color: var(--color-mist);
+}
+
+button,
+a,
+input,
+textarea {
+  outline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid #f4b860;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  translate: 0 -150%;
+  border-radius: 999px;
+  background: var(--color-signal);
+  color: #16130d;
+  padding: 0.75rem 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  transition: translate 160ms ease;
+}
+
+.skip-link:focus {
+  translate: 0 0;
+}
+
+.district-shell {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025)),
+    rgba(23, 25, 35, 0.78);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(16px);
+}
+
+.district-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(244, 184, 96, 0.16), transparent 36%, rgba(104, 216, 214, 0.1));
+  opacity: 0.7;
+}
+
+.district-label {
+  color: var(--color-signal);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.signal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(244, 184, 96, 0.55);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f4b860, #f59e0b);
+  color: #16130d;
+  box-shadow: var(--shadow-signal);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.signal-button:hover {
+  transform: translateY(-2px) scale(1.01);
+  filter: brightness(1.08);
+  box-shadow: 0 0 46px rgba(244, 184, 96, 0.38);
+}
+
+.city-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244, 184, 96, 0.62), rgba(104, 216, 214, 0.48), transparent);
+}
+
+.city-skyline {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  display: flex;
+  width: min(1050px, 110vw);
+  height: 36vh;
+  align-items: end;
+  gap: 8px;
+  transform: translateX(-50%);
+  opacity: 0.6;
+}
+
+.city-building {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-width: 24px;
+  height: 42%;
+  border: 1px solid rgba(248, 250, 252, 0.08);
+  border-bottom: 0;
+  background:
+    linear-gradient(180deg, rgba(104, 216, 214, 0.1), transparent 35%),
+    linear-gradient(135deg, rgba(248, 250, 252, 0.12), rgba(248, 250, 252, 0.02));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.city-building:nth-child(2n) {
+  height: 58%;
+}
+
+.city-building:nth-child(3n) {
+  height: 76%;
+}
+
+.city-building:nth-child(5n) {
+  height: 48%;
+  background:
+    linear-gradient(180deg, rgba(244, 184, 96, 0.16), transparent 36%),
+    linear-gradient(135deg, rgba(248, 250, 252, 0.1), rgba(248, 250, 252, 0.02));
+}
+
+.city-building::after {
+  content: "";
+  position: absolute;
+  inset: 16px 8px auto;
+  height: 38%;
+  background-image: radial-gradient(circle, rgba(244, 184, 96, 0.7) 1px, transparent 2px);
+  background-size: 14px 18px;
+  opacity: 0.34;
+}
+
+.street-grid {
+  position: absolute;
+  inset: auto -10% -18% -10%;
+  height: 42vh;
+  transform: perspective(520px) rotateX(62deg);
+  transform-origin: top;
+  background-image:
+    linear-gradient(rgba(244, 184, 96, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(104, 216, 214, 0.16) 1px, transparent 1px);
+  background-size: 58px 58px;
+  opacity: 0.28;
+}
+
+.map-preview {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(30deg, transparent 0 46%, rgba(244, 184, 96, 0.14) 46% 48%, transparent 48%),
+    linear-gradient(120deg, transparent 0 38%, rgba(104, 216, 214, 0.13) 38% 40%, transparent 40%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    rgba(0, 0, 0, 0.25);
+  background-size: auto, auto, 64px 64px, 64px 64px, auto;
+}
+
+.map-preview::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border: 1px solid rgba(248, 250, 252, 0.08);
+  border-radius: 38% 62% 48% 52%;
+  background:
+    linear-gradient(90deg, transparent 0 48%, rgba(248, 250, 252, 0.08) 48% 51%, transparent 51%),
+    linear-gradient(0deg, transparent 0 44%, rgba(248, 250, 252, 0.07) 44% 47%, transparent 47%);
+  opacity: 0.76;
+}
+
+.map-road {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  background: rgba(248, 250, 252, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(248, 250, 252, 0.04);
+}
+
+.map-road-a {
+  left: -8%;
+  top: 48%;
+  width: 118%;
+  height: 34px;
+  rotate: -18deg;
+}
+
+.map-road-b {
+  left: 42%;
+  top: -8%;
+  width: 28px;
+  height: 120%;
+  rotate: 12deg;
+}
+
+.map-road-c {
+  left: 8%;
+  top: 70%;
+  width: 92%;
+  height: 24px;
+  rotate: 8deg;
+  opacity: 0.72;
+}
+
+.map-block {
+  position: absolute;
+  display: block;
+  border: 1px solid rgba(248, 250, 252, 0.08);
+  border-radius: 24px;
+  background:
+    linear-gradient(135deg, rgba(248, 250, 252, 0.08), rgba(248, 250, 252, 0.025)),
+    rgba(23, 25, 35, 0.72);
+}
+
+.map-block-a {
+  left: 9%;
+  top: 14%;
+  width: 24%;
+  height: 26%;
+}
+
+.map-block-b {
+  right: 12%;
+  top: 14%;
+  width: 28%;
+  height: 30%;
+}
+
+.map-block-c {
+  left: 31%;
+  bottom: 12%;
+  width: 28%;
+  height: 24%;
+}
+
+.district-marker {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  max-width: 205px;
+  translate: -50% -50%;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(244, 184, 96, 0.48);
+  border-radius: 999px;
+  background: rgba(16, 17, 20, 0.9);
+  color: var(--color-mist);
+  padding: 9px 12px;
+  box-shadow: 0 0 28px rgba(244, 184, 96, 0.14);
+  text-align: left;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.district-marker:hover,
+.district-marker:focus-visible,
+.district-marker-active {
+  border-color: rgba(244, 184, 96, 0.92);
+  background: rgba(21, 18, 13, 0.94);
+  box-shadow: 0 0 40px rgba(244, 184, 96, 0.3);
+}
+
+.district-marker-dot {
+  position: relative;
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--color-signal);
+  box-shadow: 0 0 18px rgba(244, 184, 96, 0.78);
+}
+
+.district-marker-dot::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(244, 184, 96, 0.36);
+  border-radius: inherit;
+}
+
+.district-marker-text {
+  display: grid;
+  min-width: 0;
+}
+
+.district-marker-text strong {
+  overflow: hidden;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.district-marker-text small {
+  overflow: hidden;
+  color: var(--color-steel);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.map-preview-marker {
+  position: absolute;
+  display: flex;
+  max-width: 180px;
+  translate: -50% -50%;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(244, 184, 96, 0.45);
+  border-radius: 999px;
+  background: rgba(16, 17, 20, 0.88);
+  color: var(--color-mist);
+  padding: 8px 10px;
+  box-shadow: 0 0 26px rgba(244, 184, 96, 0.16);
+  font-size: 0.76rem;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.map-preview-marker:hover,
+.map-preview-marker:focus-visible {
+  transform: scale(1.06);
+  border-color: rgba(244, 184, 96, 0.9);
+  box-shadow: 0 0 34px rgba(244, 184, 96, 0.28);
+}
+
+.map-preview-marker span {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--color-signal);
+  box-shadow: 0 0 18px rgba(244, 184, 96, 0.76);
+}
+
+.map-preview-marker strong {
+  overflow: hidden;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  body {
+    background:
+      radial-gradient(circle at 20% 10%, rgba(199, 95, 95, 0.12), transparent 18rem),
+      linear-gradient(135deg, #101114 0%, #151722 52%, #0b0c10 100%);
+  }
+
+  body::before {
+    background-size: 42px 42px;
+    opacity: 0.72;
+  }
+
+  .district-shell {
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.28);
+  }
+
+  .city-skyline {
+    width: 145vw;
+    opacity: 0.42;
+  }
+
+  .map-preview {
+    min-height: 520px;
+  }
+
+  .map-preview-marker {
+    max-width: 130px;
+    padding: 8px;
+    font-size: 0.68rem;
+  }
+
+  .district-marker {
+    max-width: 54px;
+    min-width: 46px;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .district-marker-text {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 8px);
+    display: none;
+    width: max-content;
+    max-width: 150px;
+    translate: -50% 0;
+    border-radius: 12px;
+    background: rgba(16, 17, 20, 0.92);
+    padding: 8px;
+  }
+
+  .district-marker:hover .district-marker-text,
+  .district-marker:focus-visible .district-marker-text,
+  .district-marker-active .district-marker-text {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .signal-button:hover {
+    transform: none;
+  }
+
+  .district-marker:hover,
+  .district-marker:focus-visible,
+  .map-preview-marker:hover,
+  .map-preview-marker:focus-visible {
+    transform: none;
+  }
+}
